@@ -194,4 +194,84 @@ Next statement implements movement limitation. If you want to move the player on
 
 ## Horizontally joystick movement
 
-This movement type is almost same as TouchAndDrag movement type. One difference is that this type only moves left and right. As you saw above, this feature is also included in TouchAndDrag type. But the TouchAndDrag moves based on the touched position, but this type is different in that it immediately moves to the touched position. Alternatively, you can move smoothly to the touch position.
+This movement type is almost same as TouchAndDrag movement type. One difference is that this type only moves left and right. As you saw above, this feature is also included in TouchAndDrag type. The TouchAndDrag moves based on the touched position, but this type is different in that it immediately moves to the touched position. Alternatively, you can move smoothly to there.
+
+![](https://user-images.githubusercontent.com/438767/87875524-ac752c80-ca0c-11ea-9ef9-2ab51c869646.gif)
+
+```c#
+void HorizontalJoystickMovement()
+{
+    Vector3 targetPosition = GameControllerSetting.Instance.horizonJoystick.InputVector;
+    Vector3 myPosition = transform.position;
+
+    targetPosition.y = myPosition.y;
+    targetPosition.z = myPosition.z;
+
+    if (GameControllerSetting.Instance.allowTeleport)
+    {
+        myPosition.x = targetPosition.x;
+        transform.position = myPosition;
+    }
+    else
+    {
+        Vector3 velocity = Vector3.zero;
+
+        if ((targetPosition - myPosition).magnitude < 0.1f)
+        {
+            velocity = Vector3.zero;
+        }
+        else
+        {
+            velocity = (targetPosition - myPosition).normalized * this.joystickMovementSpeed;
+        }
+
+        if (GameControllerSetting.Instance.horizonJoystick.isStop)
+        {
+            velocity = Vector3.zero;
+        }
+
+        transform.position = transform.position + Time.deltaTime * velocity;
+    }
+}
+```
+
+If the allowTeleport sets true, the player moves immediately to the current touched position. It's very easy to understand because you just have to put the target position in place.
+
+Next code block shows how to move to touched position smoothly. Obtain a velocity vector to move to the touched position. Then move by the velocity. 
+
+But what does this code mean?
+
+```c#
+if ((targetPosition - myPosition).magnitude < 0.1f)
+{
+    velocity = Vector3.zero;
+}
+```
+
+This code prevents tremors when the movement is very small. As the touched position and the player's position become very close, the player will be quickly moving back and forth from side to side. This is even worse on mobile devices. So when it happens, set the velocity to zero, so it doesn't move.
+
+The next code block shows how to calculate the velocity.
+
+```c#
+else
+{
+    velocity = (targetPosition - myPosition).normalized * this.joystickMovementSpeed;
+}
+```
+
+The velocity is calculated by multiplying direction and speed.
+
+```c#
+if (GameControllerSetting.Instance.horizonJoystick.isStop)
+{
+    velocity = Vector3.zero;
+}
+```
+
+This is the code to stop moving when you release your finger from the screen. I'll explain how to detect it in the controller chapter.
+
+```c#
+transform.position = transform.position + Time.deltaTime * velocity;
+```
+
+The final line! It's exactly same as other implementation.

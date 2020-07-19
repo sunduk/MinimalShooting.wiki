@@ -17,6 +17,7 @@ Development environment
 # Table of contents
 - [Project overview](https://github.com/sunduk/MinimalShooting/wiki/Project-overview)
 - Player movement
+- Input system
 - Implement weapon systems
 - Spawn enemies randomly
 - Enemy movement

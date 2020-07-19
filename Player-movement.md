@@ -28,7 +28,7 @@ void Update()
 }
 ```
 
-In the Movement method, we can see four types of controller supported. Each controller types have their own method to implement it. The last line we call CalmpBoundary method. It prevents the player go outside of the screen.
+In the Movement method, we can see four types of controllers are supported. Each controller types have their own method to implement it. The last line we call CalmpBoundary method. It prevents the player go outside of the screen.
 
 ```c#
 void Movement()

@@ -1,1 +1,25 @@
 Welcome to the MinimalShooting wiki!
+
+This document has some detailed information about the MinimalShooting source code.
+
+If you have learned the basic grammar of C# and Unity but you can't make a game, then this project would be a good starting point to achieve it.
+
+Required knowledge
+- Basic C# grammar
+- Basic Unity usage
+- Basic understanding of GameObject in Unity engine
+- Basic understanding of UGUI system in Unity engine
+
+Development environment
+- Unity 2019.3.15f1 Personal
+- Visual studio or any other code editor
+
+# Table of contents
+- [Project overview](#project-overview)
+- Player movement
+- Implement weapon systems
+- Spawn enemies randomly
+- Enemy movement
+- Collision detection
+- Restart the game
+- Congratulation!

@@ -1,3 +1,5 @@
-Test1
+[Home](https://github.com/sunduk/MinimalShooting/wiki)
 
-Test2
+[Project overview](https://github.com/sunduk/MinimalShooting/wiki/Project-overview)
+
+[Player movement](https://github.com/sunduk/MinimalShooting/wiki/Player-movement)

@@ -268,7 +268,7 @@ if (GameControllerSetting.Instance.horizonJoystick.isStop)
 }
 ```
 
-This is the code to stop moving when you release your finger from the screen. I'll explain how to detect it in the Input system chapter.
+This is the code to stop moving when you release your finger from the screen. I'll explain how to detect it in the _Input system_ chapter.
 
 ```c#
 transform.position = transform.position + Time.deltaTime * velocity;

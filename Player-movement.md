@@ -78,7 +78,7 @@ or
 Input.GetAsix(...)
 ```
 
-There are no functions that you expected. Where is it? What is GameControllerSetting? In the very very small project you can write the codes a into single class. But as the project bigger it gives you a hell of the structure. It gives you a lot of strange bugs also. The SimpleMovement class only implement about the movement of the player. The receive of the input from a device is not a role of it. I thought it would be better if the input functions were in another class. The GameController and UI system implement it, and the SimpleMovement class simply takes  the entered value.
+There are no functions that you expected. Where is it? What is GameControllerSetting? In the very very small project you can write the codes into a single class. But as the project bigger it gives you a hell of the structure. It gives you a lot of strange bugs also. The SimpleMovement class only implement about the movement of the player. The receive of the input from a device is not a role of it. I thought it would be better if the input functions were in another class. The GameController and UI system implement it, and the SimpleMovement class simply takes  the entered value.
 
 This is called Separation of Concerns. You can google it to get more information. It's a very big subject to deal with here. 
 

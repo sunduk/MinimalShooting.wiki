@@ -117,7 +117,7 @@ Next lines are easy. It calculates the velocity and apply it to the transform.
 
 
 ## Virtual joystick movement
-The JoystickMovement method implements movement by virtual joystick on the game screen.
+The JoystickMovement method implements movement by a virtual joystick on the game screen.
 
 ![](https://user-images.githubusercontent.com/438767/87873746-dfb0bf00-c9fe-11ea-8914-676fb39fcba2.gif)
 

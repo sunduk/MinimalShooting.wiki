@@ -9,7 +9,7 @@ To read these documents you should already need to some understanding about the 
 - Basic Unity usage
 
 # Table of contents
-- Project overview
+- [Project overview](#project-overview)
 - Player movement
 - Implement weapon systems
 - Spawn enemies randomly

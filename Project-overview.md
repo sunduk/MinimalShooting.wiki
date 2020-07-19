@@ -1,4 +1,3 @@
-# Project overview
 This is a small game that made using Unity. You can move a player character, shoot to the enemies like other space-shooter games.
 Even if you have learned C# grammar, it is very difficult to make a game.
 

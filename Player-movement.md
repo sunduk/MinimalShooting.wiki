@@ -114,3 +114,79 @@ transform.position += Time.deltaTime * velocity;
 ```
 
 Next lines are easy. It calculates the velocity and apply it to the transform.
+
+
+## Virtual joystick movement
+The JoystickMovement method implements movement by virtual joystick on the game screen.
+
+![](https://user-images.githubusercontent.com/438767/87873746-dfb0bf00-c9fe-11ea-8914-676fb39fcba2.gif)
+
+You've probably seen it a lot in other mobile games.
+
+```c#
+void JoystickMovement()
+{
+    Vector3 velocity = GameControllerSetting.Instance.joystick.InputVector * this.joystickMovementSpeed;
+    transform.position = transform.position + Time.deltaTime * velocity;
+
+    if (GameControllerSetting.Instance.lookAtByDirection)
+    {
+        if (velocity.magnitude > 0)
+        {
+            Quaternion to = Quaternion.LookRotation(velocity.normalized);
+            transform.localRotation = Quaternion.Slerp(transform.localRotation, to, Time.deltaTime * GameControllerSetting.Instance.turnSpeed);
+        }
+    }
+}
+```
+
+The joystick input processing is simple. If you move the joystick, the value will go straight to the InputVector, so you only need to multiply the speed. See the next line the variable lookAtByDirection. It causes the player to rotate in the direction the joystick moves like this.
+
+![](https://user-images.githubusercontent.com/438767/87873994-1daee280-ca01-11ea-85a2-7b4ff9cc23a1.gif)
+
+This should only work when there is movement of the joystick, so check the magnitude. Next code calculates the rotation where the player should look at. Finally we call Quaternion.Slerp to rotate in the direction we want. Slerp means Spherical Linear Interpolation. It's a very big subject to deal with here. I don't understand perfectly about it either, but I just have been using it to rotate something.
+
+Interpolation means calculating the value of between A and B. It is used in game programming a lot, such as character movements, visual effects, moving cameras and so on. I only know the spherical means that using a spherical instead of a line to interpolate it. Sorry for my fool explanation.
+
+
+## Touch and Drag movement
+
+![](https://user-images.githubusercontent.com/438767/87874389-6b791a00-ca04-11ea-8741-6f354f5146cd.gif)
+
+Touch and Drag system is very useful for mobile device.
+
+```c#
+void TouchAndDragMovement()
+{
+    if (GameControllerSetting.Instance.touchDragController.touchState == TouchDragController.TouchState.PointerDown)
+    {
+        Vector3 touchPosition = GameControllerSetting.Instance.touchDragController.touchPosition;
+        Vector3 myPosition = transform.position;
+        myPosition.y = 0;
+
+        this.firstTouchDistance = (myPosition - touchPosition);
+    }
+    else if (GameControllerSetting.Instance.touchDragController.touchState == TouchDragController.TouchState.PointerDrag)
+    {
+        Vector3 input = GameControllerSetting.Instance.touchDragController.InputVector;
+        Vector3 myPosition = transform.position;
+        Vector3 newPosition = input + this.firstTouchDistance;
+
+        if (GameControllerSetting.Instance.onlyXMovement)
+        {
+            newPosition.z = myPosition.z;
+        }
+        transform.position = newPosition;
+    }
+}
+```
+
+The code looks a bit complicated, but the principle is simple. Remember the position when you start the touch and move the player when you drag.
+
+Finds the distance between the touch position and the player from the PointerDown state. Then add the distance from the drag position in the PointerDrag state to calculate the new coordinates. It's not difficult if you just know how to add vectors. If you don't know how to add vectors, it's a very easy concept, so make sure to learn it through Google Search. It will be a very useful in game programming.
+
+_If you can read Korean text, it will be helpful to understand it if you see the lecture of mine below._
+
+_[The basic math for 3d game programming](https://lee-seokhyun.gitbook.io/workspace/client/easy-mathematics/3d)_
+
+Next statement implements movement limitation. If you want to move the player only horizontally, make onlyXMovement true. Then only the x-value is used, and the z-value uses the value currently owned by the player, so it will only move left and right. I'm not sure that whether this is a useful feature or not. I put it in because I think I might use it someday.

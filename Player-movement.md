@@ -5,7 +5,7 @@ In this chapter you will learn.
 - The Player GameObject structure.
 - How to move a player character using various input systems.
 
-# The Player GameObject
+## The Player GameObject
 As you know, a GameObject is an single object that can be running in Unity engine. If you want to see something on the scene you should make a GameObject first. You can attach components to it. Then you will get your character to be shown on the screen.
 The GameObject is very important at the game programming in Unity. You can attach many other components to it. As you launch the game, Unity engine executes the each components of the GameObject. It's like a composition of classes to make various features.
 

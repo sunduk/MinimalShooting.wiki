@@ -291,3 +291,6 @@ void ClampBoundary()
 ```
 
 If without this, the player will go outside of the screen.
+
+## Conclusion
+In this chapter, we looked at the movement of the player.

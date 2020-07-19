@@ -15,7 +15,7 @@ Development environment
 - Visual studio or any other code editor
 
 # Table of contents
-- [Project overview](#project-overview)
+- [Project overview](https://github.com/sunduk/MinimalShooting/wiki/Project-overview)
 - Player movement
 - Implement weapon systems
 - Spawn enemies randomly

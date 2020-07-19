@@ -78,7 +78,7 @@ or
 Input.GetAsix(...)
 ```
 
-There are no functions that you expected. Where is it? What is GameControllerSetting? In the very very small project you can write the codes into single class. But as the project bigger it gives you a hell of the structure. It gives you a lot of strange bugs also. The SimpleMovement class only implement about the movement of player. The receive of the input device is not a role of it. I thought it would be better if the input function was in another class. The GameController and UI system implement it, and the SimpleMovement class simply takes  the entered value.
+There are no functions that you expected. Where is it? What is GameControllerSetting? In the very very small project you can write the codes a into single class. But as the project bigger it gives you a hell of the structure. It gives you a lot of strange bugs also. The SimpleMovement class only implement about the movement of the player. The receive of the input from a device is not a role of it. I thought it would be better if the input functions were in another class. The GameController and UI system implement it, and the SimpleMovement class simply takes  the entered value.
 
 This is called Separation of Concerns. You can google it to get more information. It's a very big subject to deal with here. 
 
@@ -87,7 +87,7 @@ Look at the first line of code.
 Vector3 input = Vector3.ClampMagnitude(GameControllerSetting.Instance.keyboardController.InputVector, 1.0f);
 ```
 
-GameControllerSetting.Instance.keyboardController.InputVector means that the input variables from the keyboard. If the user pressed WASD or arrow keys 
+_GameControllerSetting.Instance.keyboardController.InputVector_ means that the input variables from the keyboard. If the user pressed WASD or arrow keys 
 the InputVector will convert the entered value to the Vector3. We need only two values of it, because we plan to make a top view style game. So, we use only x and z value. The y value is always zero, ignore it.
 
 Someone asked me that why you use x and z value instead of x and y. I prefer to work in XZ plane. It is more suitable in 3d game engine. If you plan to change it to 3d view someday, this system will be much easier to work on.

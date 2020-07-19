@@ -21,6 +21,7 @@ To read these documents you should already need to some understanding about the 
 # Project overview
 This is a small game that made using Unity. You can move a player character, shoot to the enemies like other space-shooter games.
 Even if you have learned C# grammar, it is very difficult to make a game.
+
 In this project there are some basic skills about game programming.
 - How to move player by keyboard or touch system.
 - How to shoot the bullet.
@@ -28,4 +29,5 @@ In this project there are some basic skills about game programming.
 - How to determine the game is over?
 
 This project is very small but you will get the basic work flow of the game programming.
+
 Let's start!

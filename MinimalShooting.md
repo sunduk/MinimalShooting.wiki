@@ -4,7 +4,7 @@ This document has some detailed information about the MinimalShooting source cod
 
 If you have learned the basic grammar of C# but you can't make a game, then this project would be a good starting point to achieve it.
 
-To read these documents you should already need to some understanding about the below topics.
+Required knowledge
 - Basic C# grammar
 - Basic Unity usage
 

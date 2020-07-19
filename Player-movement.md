@@ -149,11 +149,11 @@ This should only work when there is movement of the joystick, so check the magni
 Interpolation means calculating the value of between A and B. It is used in game programming a lot, such as character movements, visual effects, moving cameras and so on. I only know the spherical means that using a spherical instead of a line to interpolate it. Sorry for my fool explanation.
 
 
-## Touch and Drag movement
+## TouchAndDrag movement
 
 ![](https://user-images.githubusercontent.com/438767/87874389-6b791a00-ca04-11ea-8741-6f354f5146cd.gif)
 
-Touch and Drag system is very useful for mobile device.
+TouchAndDrag system is very useful for mobile device.
 
 ```c#
 void TouchAndDragMovement()
@@ -190,3 +190,8 @@ _If you can read Korean text, it will be helpful to understand it if you see the
 _[The basic math for 3d game programming](https://lee-seokhyun.gitbook.io/workspace/client/easy-mathematics/3d)_
 
 Next statement implements movement limitation. If you want to move the player only horizontally, make onlyXMovement true. Then only the x-value is used, and the z-value uses the value currently owned by the player, so it will only move left and right. I'm not sure that whether this is a useful feature or not. I put it in because I think I might use it someday.
+
+
+## Horizontally joystick movement
+
+This movement type is almost same as TouchAndDrag movement type. One difference is that this type only moves left and right. As you saw above, this feature is also included in TouchAndDrag type. But the TouchAndDrag moves based on the touched position, but this type is different in that it immediately moves to the touched position. Alternatively, you can move smoothly to the touch position.

@@ -78,6 +78,39 @@ or
 Input.GetAsix(...)
 ```
 
-There are no functions that you expected. Where is it? What is GameControllerSetting? In the very very small project you can write the code into Player class. But as the project bigger it gives you a hell of the structure. It gives you a lot of strange bugs also. The SimpleMovement class only implement about the movement of player. The receive of the input device is not a role of it. I thought it would be better if the input function was in another class. The GameController and UI system implement it, and the SimpleMovement class simply takes  the entered value.
+There are no functions that you expected. Where is it? What is GameControllerSetting? In the very very small project you can write the codes into single class. But as the project bigger it gives you a hell of the structure. It gives you a lot of strange bugs also. The SimpleMovement class only implement about the movement of player. The receive of the input device is not a role of it. I thought it would be better if the input function was in another class. The GameController and UI system implement it, and the SimpleMovement class simply takes  the entered value.
 
 This is called Separation of Concerns. You can google it to get more information. It's a very big subject to deal with here. 
+
+Look at the first line of code.
+```c#
+Vector3 input = Vector3.ClampMagnitude(GameControllerSetting.Instance.keyboardController.InputVector, 1.0f);
+```
+
+GameControllerSetting.Instance.keyboardController.InputVector means that the input variables from the keyboard. If the user pressed WASD or arrow keys 
+the InputVector will convert the entered value to the Vector3. We need only two values of it, because we plan to make a top view style game. So, we use only x and z value. The y value is always zero, ignore it.
+
+Someone asked me that why you use x and z value instead of x and y. I prefer to work in XZ plane. It is more suitable in 3d game engine. If you plan to change it to 3d view someday, this system will be much easier to work on.
+
+Vector3.ClampMagnitude(..., 1.0f) function ensures that the vector size does not exceed 1. In some top-view shooting games, diagonal movement is faster than straight line speeds.
+
+If you pressed a right arrow key, the InputVector like this.
+
+```c#
+InputVector = (1, 0, 0)
+```
+
+If you pressed a right and a up arrow key at the same time, then the InputVector looks like this.
+
+```c#
+InputVector = (1, 0, 1)
+```
+
+Because of the vector size of this is bigger than the above one, the result is faster than the straight line movement. That's why we have to clamp the size of the InputVector to 1. If you prefer different speed each case, use the InputVector as it is.
+
+```c#
+Vector3 velocity = input * this.keyboardMovementSpeed;
+transform.position += Time.deltaTime * velocity;
+```
+
+Next lines are easy. It calculates the velocity and apply it to the transform.

@@ -275,3 +275,19 @@ transform.position = transform.position + Time.deltaTime * velocity;
 ```
 
 The final line! It's exactly same as other implementation.
+
+
+## Clamp boundary
+This is the last codes of the Movement method.
+
+```c#
+void ClampBoundary()
+{
+    Vector3 pos = transform.position;
+    pos.x = Mathf.Clamp(pos.x, -5.0f, 5.0f);
+    pos.z = Mathf.Clamp(pos.z, -9.5f, 9.5f);
+    transform.position = pos;
+}
+```
+
+If without this, the player will go outside of the screen.

@@ -34,7 +34,7 @@ public class KeyboardController : MonoBehaviour
 
 This is the source code for the keyboard controller.
 
-The _inputVector contains the information which keyboard have been pressed.
+The _inputVector contains the information which keyboard has been pressed.
 Left and right are stored at x and up and down at z.
 
 Look at the Update method. The first two lines are code that gets keyboard input from the engine.

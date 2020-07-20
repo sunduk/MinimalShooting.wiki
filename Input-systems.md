@@ -43,3 +43,23 @@ The third line of code convert the keyboard status to Vector3 type. As the resul
 You can use Input.GetAxis method instead of Input.GetAxisRaw method. The two methods are little different. The first one returns the value 0 to 1. Increases from 0 to 1 by the amount of time you press and hold the keyboard.
 
 The second method returns 0 or 1. It just determines whether you pressed it or not. We used the second method here because we need only 0 or 1. If you want an accelerated movement, the first method is also a good choice.
+
+
+## Virtual joystick controller
+
+![](https://user-images.githubusercontent.com/438767/87947913-fcbcbf00-cade-11ea-906c-fb52ca80b5f3.png)
+
+The joystick controller is configured like this. Scripts that implement the joystick function itself and sticks that move with input from the user exist.
+
+
+![](https://user-images.githubusercontent.com/438767/87948447-a8fea580-cadf-11ea-82a5-592065e041af.png)
+
+There are four variables on the inspector.
+- Canvas : The Canvas object to render UI on the screen.
+- Joystick Type : Fixed / Floating
+- Image Bg : The background image of this joystick.
+- Image Joystick : The knob image of this joystick.
+
+In the Unity engine, the Canvas object is the top object of the ui element. Every UI elements have their own Canvas object to render on the screen. You can create multiple Canvas objects, but creating too many of it is not good for performance or management.
+
+There are two types of joystick. The first one is the Fixed type that game user cannot move its position. The second one is the Floating type. It is a form that can be moved and operated by the user.

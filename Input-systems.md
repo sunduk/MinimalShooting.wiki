@@ -3,3 +3,43 @@ In this chapter you will learn.
 - How to implement a virtual joystick controller
 
 ## Keyboard controller
+
+![](https://user-images.githubusercontent.com/438767/87944170-02fc6c80-cada-11ea-9ad0-e1a4f37e8d2f.png)
+
+Open the ControllerUI object in the PlayScene hierarchy. There are four game objects, each objects implements their own feature.
+At first, we'll look at the keyboard controller.
+
+```c#
+public class KeyboardController : MonoBehaviour
+{
+    private Vector3 _inputVector;
+    public Vector3 InputVector
+    {
+        get
+        {
+            return _inputVector;
+        }
+    }
+
+
+    void Update()
+    {
+        float h = Input.GetAxisRaw("Horizontal");
+        float v = Input.GetAxisRaw("Vertical");
+
+        this._inputVector = new Vector3(h, 0.0f, v);
+    }
+}
+```
+
+This is the source code for the keyboard controller.
+
+The _inputVector contains the information which keyboard have been pressed.
+Left and right are stored at x and up and down at z.
+
+Look at the Update method. The first two lines are code that gets keyboard input from the engine.
+The third line of code convert the keyboard status to Vector3 type. As the result, we can get the keyboard status from the variable.
+
+You can use Input.GetAxis method instead of Input.GetAxisRaw method. The two methods are little different. The first one returns the value 0 to 1. Increases from 0 to 1 by the amount of time you press and hold the keyboard.
+
+The second method returns 0 or 1. It just determines whether you pressed it or not. We used the second method here because we need only 0 or 1. If you want an accelerated movement, the first method is also a good choice.

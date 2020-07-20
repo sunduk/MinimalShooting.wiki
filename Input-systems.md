@@ -63,3 +63,7 @@ There are four variables on the inspector.
 In the Unity engine, the Canvas object is the top object of the ui element. Every UI elements have their own Canvas object to render on the screen. You can create multiple Canvas objects, but creating too many of it is not good for performance or management.
 
 There are two types of joystick. The first one is the Fixed type that game user cannot move its position. The second one is the Floating type. It is a form that can be moved and operated by the user.
+
+![](https://user-images.githubusercontent.com/438767/87950779-b23d4180-cae2-11ea-9807-fda83d4e3d41.png)
+
+

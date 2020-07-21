@@ -72,4 +72,6 @@ Then the OnDrag method is called when a finger is moving on the screen. Finally,
 
 I have found useful source code to implement it. Here is the Github link. https://github.com/maydinunlu/virtual-joystick-unity
 
+(Thanks to maydinunlu)
+
 Most of the code is about transforming UI coordinates. It seems a little difficult to understand at once. In fact, I couldn't clearly understand of how it works. But I added the feature that that can be floating it and had modified it a little bug. Although, the UGUI variable names are unfamiliar to me but its logic work-flow was easy to understand.

@@ -6,8 +6,8 @@ In this chapter you will learn.
 - How to move a player character using various input systems.
 
 ## The Player GameObject
-As you know, a GameObject is an single object that can be run in Unity engine. If you want to see something on the scene you should make a GameObject first. You can attach components to it. Then you will get your character to be shown on the screen.
-The GameObject is very important at the game programming in Unity. You can attach many other components to it. As you launch the game, Unity engine executes the each components of the GameObject. It's like a composition of classes to make various features.
+As you know, a GameObject is a single object that can be run in Unity engine. If you want to see something on the scene you should make a GameObject first. You can attach components to it. Then you will get your character to be shown on the screen.
+The GameObject is very important to the game programming in Unity. You can attach many other components to it. As you launch the game, Unity engine executes the each components of the GameObject. It's like a composition of classes to make various features.
 
 Open the project and double click the **PlayScene** file in _MinimalShooting/Scenes_ folder.
 
@@ -28,7 +28,7 @@ void Update()
 }
 ```
 
-In the Movement method, we can see four types of controllers are supported. Each controller types have their own method to implement it. The last line we call CalmpBoundary method. It prevents the player go outside of the screen.
+In the Movement method, we can see four types of controllers are supported. Each controller type have their own implementation. The last line we call CalmpBoundary method. It prevents the player go outside of the screen.
 
 ```c#
 void Movement()
@@ -78,7 +78,7 @@ or
 Input.GetAsix(...)
 ```
 
-There are no functions that you expected. Where is it? What is GameControllerSetting? In the very very small project you can write the codes into a single class. But as the project bigger it gives you a hell of the structure. It gives you a lot of strange bugs also. The SimpleMovement class only implement about the movement of the player. The receive of the input from a device is not a role of it. I thought it would be better if the input functions were in another class. The GameController and UI system implement it, and the SimpleMovement class simply takes  the entered value.
+There are no functions that you expected. Where is it? What is GameControllerSetting? In the very very small project you can write the codes into a single class. But as the project bigger it gives you a hell of the structure. It gives you a lot of strange bugs also. The SimpleMovement class only implements about the movement of the player. The receive of the input from a device is not a role of it. I thought it would be better if the input functions were in another class. The GameController and UI system implement it, and the SimpleMovement class simply takes  the entered value.
 
 This is called Separation of Concerns. You can google it to get more information. It's a very big subject to deal with here. 
 
@@ -87,10 +87,10 @@ Look at the first line of code.
 Vector3 input = Vector3.ClampMagnitude(GameControllerSetting.Instance.keyboardController.InputVector, 1.0f);
 ```
 
-_GameControllerSetting.Instance.keyboardController.InputVector_ means that the input variables from the keyboard. If the user pressed WASD or arrow keys 
+_GameControllerSetting.Instance.keyboardController.InputVector_ means that the input variable from the keyboard. If the user pressed WASD or arrow keys 
 the InputVector will convert the entered value to the Vector3. We need only two values of it, because we plan to make a top view style game. So, we use only x and z value. The y value is always zero, ignore it.
 
-Someone asked me that why you use x and z value instead of x and y. I prefer to work in XZ plane. It is more suitable in 3d game engine. If you plan to change it to 3d view someday, this system will be much easier to work on.
+Someone asked me that why you use x and z value instead of x and y. I prefer to work in XZ plane. It is more suitable for 3d game engine. If you plan to change it to 3d view someday, this system will be much easier to work on.
 
 Vector3.ClampMagnitude(..., 1.0f) function ensures that the vector size does not exceed 1. In some top-view shooting games, diagonal movement is faster than straight line speeds.
 
@@ -100,7 +100,7 @@ If you pressed a right arrow key, the InputVector like this.
 InputVector = (1, 0, 0)
 ```
 
-If you pressed a right and a up arrow key at the same time, then the InputVector looks like this.
+If you pressed a right and an up arrow key at the same time, then the InputVector looks like this.
 
 ```c#
 InputVector = (1, 0, 1)
@@ -140,7 +140,7 @@ void JoystickMovement()
 }
 ```
 
-The joystick input processing is simple. If you move the joystick, the value will go straight to the InputVector, so you only need to multiply the speed. See the next line the variable lookAtByDirection. It causes the player to rotate in the direction the joystick moves like this.
+The joystick input processing is simple. If you move the joystick, the value will go straight to the InputVector, so you only need to multiply the speed. See the next line the variable lookAtByDirection. It causes the player to rotate around the direction the joystick moves like this.
 
 ![](https://user-images.githubusercontent.com/438767/87873994-1daee280-ca01-11ea-85a2-7b4ff9cc23a1.gif)
 
@@ -183,9 +183,9 @@ void TouchAndDragMovement()
 
 The code looks a bit complicated, but the principle is simple. Remember the position when you start the touch and move the player when you drag.
 
-Finds the distance between the touch position and the player from the PointerDown state. Then add the distance from the drag position in the PointerDrag state to calculate the new coordinates. It's not difficult if you just know how to add vectors. If you don't know how to add vectors, it's a very easy concept, so make sure to learn it through Google Search. It will be a very useful in game programming.
+Find the distance between the touch position and the player from the PointerDown state. Then add the distance from the drag position in the PointerDrag state to calculate the new coordinate. It's not difficult if you just know how to add vectors. If you don't know how to add vectors, it's a very easy concept, so make sure to learn it through Google Search. It will be a very useful in game programming.
 
-_If you can read Korean text, it will be helpful to understand it if you see the lecture of mine below._
+_If you can read Korean text, it will be helpful to understand it if you see the lecture by mine below._
 
 _[The basic math for 3d game programming](https://lee-seokhyun.gitbook.io/workspace/client/easy-mathematics/3d)_
 
@@ -194,7 +194,7 @@ Next statement implements movement limitation. If you want to move the player on
 
 ## Horizontally joystick movement
 
-This movement type is almost same as TouchAndDrag movement type. One difference is that this type only moves left and right. As you saw above, this feature is also included in TouchAndDrag type. The TouchAndDrag moves based on the touched position, but this type is different in that it immediately moves to the touched position. Alternatively, you can move smoothly to there.
+This movement type is almost same as TouchAndDrag movement type. One difference is that this type only moves left and right. As you saw above, this feature is also included in TouchAndDrag type. The TouchAndDrag moves based on the touched position, but this type is different to that it immediately moves to the touched position. Alternatively, you can move smoothly to there.
 
 ![](https://user-images.githubusercontent.com/438767/87875524-ac752c80-ca0c-11ea-9ef9-2ab51c869646.gif)
 
@@ -268,7 +268,7 @@ if (GameControllerSetting.Instance.horizonJoystick.isStop)
 }
 ```
 
-This is the code to stop moving when you release your finger from the screen. I'll explain how to detect it in the _Input system_ chapter.
+This is the code to stop moving when you release your fingers from the screen. I'll explain how to detect it in the _Input system_ chapter.
 
 ```c#
 transform.position = transform.position + Time.deltaTime * velocity;

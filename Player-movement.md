@@ -293,4 +293,4 @@ void ClampBoundary()
 If without this, the player will go outside of the screen.
 
 ## Conclusion
-In this chapter, we looked at the movement of the player.
+In this chapter, we looked at the movement of the player. Next we'll learn how to make an input system using UGUI and how to link to the player.

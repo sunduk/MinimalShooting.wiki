@@ -1,6 +1,7 @@
 In this chapter you will learn.
 - How to implement a keyboard controller
 - How to implement a virtual joystick controller
+- How to implement a touch and drag controller
 
 ## Keyboard controller
 
@@ -75,3 +76,13 @@ I have found useful source code to implement it. Here is the Github link. https:
 (Thanks to maydinunlu)
 
 Most of the code is about transforming UI coordinates. It seems a little difficult to understand at once. In fact, I couldn't clearly understand of how it works. But I added the feature that that can be floating it and had modified it a little bug. Although, the UGUI variable names are unfamiliar to me but its logic work-flow was easy to understand.
+
+(Horizontal controller is almost the same. So, I'll skip it without explaining it.)
+
+
+## Touch and Drag controller
+I think this input system is the most interested thing of all. It has been using on mobile shooting game for a long time. This object is configured like this.
+
+![](https://user-images.githubusercontent.com/438767/88070542-c306b980-cbad-11ea-852a-5e9b49c6d569.png)
+
+The Point object follows the movement of the finger. You can see the blue circle image above. The Image component of the TouchDragController object defines the area where the finger can move. So, it has nothing to render. You can also hide the blue circle by disable the Point game object. But it still works well. Because it's just for showing.

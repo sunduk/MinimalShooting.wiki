@@ -67,3 +67,5 @@ There are two types of joystick. The first one is the Fixed type that game user 
 ![](https://user-images.githubusercontent.com/438767/87950779-b23d4180-cae2-11ea-9807-fda83d4e3d41.png)
 
 
+The virtual joystick is implemented by processing three UI events. The OnPinterDown method is called when a finger is placed on the screen.
+Then the OnDrag method is called when a finger is moving on the screen. Finally, the OnPointerUp method is called when it is off from the screen.

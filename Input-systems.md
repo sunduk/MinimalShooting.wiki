@@ -6,7 +6,7 @@ In this chapter you will learn.
 
 ![](https://user-images.githubusercontent.com/438767/87944170-02fc6c80-cada-11ea-9ad0-e1a4f37e8d2f.png)
 
-Open the ControllerUI object in the PlayScene hierarchy. There are four game objects, each objects implements their own feature.
+Open the ControllerUI object of the PlayScene hierarchy. There are four game objects, each objects implement their own feature.
 At first, we'll look at the keyboard controller.
 
 ```c#
@@ -49,7 +49,7 @@ The second method returns 0 or 1. It just determines whether you pressed it or n
 
 ![](https://user-images.githubusercontent.com/438767/87947913-fcbcbf00-cade-11ea-906c-fb52ca80b5f3.png)
 
-The joystick controller is configured like this. Scripts that implement the joystick function itself and sticks that move with input from the user exist.
+The joystick controller is configured like this. Scripts that implement the joystick function itself and sticks that move with input from the user exists.
 
 
 ![](https://user-images.githubusercontent.com/438767/87948447-a8fea580-cadf-11ea-82a5-592065e041af.png)
@@ -60,7 +60,7 @@ There are four variables on the inspector.
 - Image Bg : The background image of this joystick.
 - Image Joystick : The knob image of this joystick.
 
-In the Unity engine, the Canvas object is the top object of the ui element. Every UI elements have their own Canvas object to render on the screen. You can create multiple Canvas objects, but creating too many of it is not good for performance or management.
+In the Unity engine, the Canvas object is the top object of the ui element. Every UI element have their own Canvas object to render on the screen. You can create multiple Canvas objects, but creating too many of it is not good for performance or management.
 
 There are two types of joystick. The first one is the Fixed type that game user cannot move its position. The second one is the Floating type. It is a form that can be moved and operated by the user.
 

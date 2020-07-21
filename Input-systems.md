@@ -86,3 +86,5 @@ I think this input system is the most interested thing of all. It has been using
 ![](https://user-images.githubusercontent.com/438767/88070542-c306b980-cbad-11ea-852a-5e9b49c6d569.png)
 
 The Point object follows the movement of the finger. You can see the blue circle image above. The Image component of the TouchDragController object defines the area where the finger can move. So, it has nothing to render. You can also hide the blue circle by disable the Point game object. But it still works well. Because it's just for showing.
+
+This code is similarities with joystick codes. This controller handles three UI events that I mentioned above.

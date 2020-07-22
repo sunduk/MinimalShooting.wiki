@@ -91,3 +91,4 @@ This code is similarities with joystick codes. This controller handles three UI 
 
 
 ## Link the input systems with the player
+Let's combine all together. All these input systems have the variable InputVector. As you had seen above, it contains the information which direction to be moved our player.

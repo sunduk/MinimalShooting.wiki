@@ -144,4 +144,4 @@ public class GameControllerSetting : SingletonMonobehaviour<GameControllerSettin
 ```
 
 ## Conclusion
-We've got finished to learn the input systems of this project. These systems are fit on mobile platforms also it will be useful on PC platform during development process. Next chapter we'll get into the battle systems. It'll be very interesting. Let's go.
+We've got finished to learn the input systems of this project. These systems are fit on mobile platforms, also it will be useful on PC platform during development process. Next chapter we'll get into the battle systems. It'll be very interesting. Let's go.

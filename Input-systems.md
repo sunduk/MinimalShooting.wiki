@@ -92,3 +92,6 @@ This code is similarities with joystick codes. This controller handles three UI 
 
 ## Link the input systems with the player
 Let's combine all together. All these input systems have the variable InputVector. As you had seen above, it contains the information which direction to be moved our player. We have to send the information to the player to move. Let's hop into the code.
+
+### GameControllerSetting
+To send the InputVector to the player object, they have to know each other. The player object should get the reference of each controller, or controllers should get the reference of the player object. If they didn't know each other, they need to an another object to transmit the data. I have implemented it by using an another object. It's name is GameControllerSetting.

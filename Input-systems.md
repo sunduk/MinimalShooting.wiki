@@ -90,8 +90,56 @@ The Point object follows the movement of the finger. You can see the blue circle
 This code is similarities with joystick codes. This controller handles three UI events that I mentioned above.
 
 
-## Link the input systems with the player
+## Connect the input systems with the player
 Let's combine all together. All these input systems have the variable InputVector. As you had seen above, it contains the information which direction to be moved our player. We have to send the information to the player to move. Let's hop into the code.
 
 ### GameControllerSetting
-To send the InputVector to the player object, they have to know each other. The player object should get the reference of each controller, or controllers should get the reference of the player object. If they didn't know each other, they need to an another object to transmit the data. I have implemented it by using an another object. It's name is GameControllerSetting.
+To send the InputVector to the player object, they have to know each other. The player object should get the reference of each controller, or controllers should get the reference of the player object. If they didn't know each other, they need an another object to transmit the data. I have implemented it by using an another object. It's name is GameControllerSetting.
+
+The GameControllerSetting is a singleton object that can be access everywhere. It contains references of each controller. The player object would access it to get the InputVector of controllers.
+
+```c#
+public class GameControllerSetting : SingletonMonobehaviour<GameControllerSetting>
+{
+    [Header("Controller")]
+    public ControllerType controllerType;
+
+
+    //--------------------------------------
+    // Joystick.
+    [Header("----- Joystick -----")]
+    public VirtualJoystick joystick;
+
+    // If this variable is false, the player always look at front direction.
+    public bool lookAtByDirection = true;
+    // It is activated when lookAtByDirection sets true.
+    public float turnSpeed = 7.0f;
+    //--------------------------------------
+
+
+    //--------------------------------------
+    // Horizontal Drag.
+    [Header("----- Horizontal Drag -----")]
+    public HorizontalDragArea horizonJoystick;
+
+    // The speed will be ignored when this variable is true.
+    public bool allowTeleport = false;
+    //--------------------------------------
+
+
+    //--------------------------------------
+    // Touch And Drag.
+    [Header("----- Touch And Drag -----")]
+    public TouchDragController touchDragController;
+    public bool onlyXMovement;
+    //--------------------------------------
+
+
+    //--------------------------------------
+    // Keyboard control.
+    [Header("----- Keyboard -----")]
+    public KeyboardController keyboardController;
+    //--------------------------------------
+}
+```
+

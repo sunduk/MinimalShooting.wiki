@@ -94,9 +94,17 @@ This code is similarities with joystick codes. This controller handles three UI 
 Let's combine all together. All these input systems have the variable InputVector. As you had seen above, it contains the information which direction to be moved our player. We have to send the information to the player to move. Let's hop into the code.
 
 ### GameControllerSetting
-To send the InputVector to the player object, they have to know each other. The player object should get the reference of each controller, or controllers should get the reference of the player object. If they didn't know each other, they need an another object to transmit the data. I have implemented it by using an another object. It's name is GameControllerSetting.
+To send the InputVector to the player object, they have to know each other. The player object should get the reference of each controller, or controllers should get the reference of the player object. Imagine the controllers have a reference of the player. Every controllers should have a member variable to the player reference. If the player would die, had been destroyed, the controllers have to check if it lives or not before access it. 
 
-The GameControllerSetting is a singleton object that can be access everywhere. It contains references of each controller. The player object would access it to get the InputVector of controllers.
+Conversely, suppose the player has a reference to the controller. I think it will be more stable better than the previous idea. The controllers will not be destroyed during the game playing. So, the player object doesn't need to check the lifetime of the controllers.
+
+Then how can we let the player knows each controllers? In Unity, there are some ways to connect between two objects. The first way is that drag controller object to the public member variable of the player in the inspector. This is very easy to understand but what if there are many player objects instead of only one? You should repeat the drag&drop behavior again. It would be very boring. This method is not very good unless it is a very tiny practice project.
+
+The second way is to connect the controllers to any single object. Then the players access the controllers through it. Its name is GameControllerSetting. The GameControllerSetting is a singleton object that can be access everywhere. It contains references of each controller. The players would access it to get the InputVector of controllers.
+
+If we further develop here, we can create a common method that returns the InputVector of each controller. This makes the player object completely unaware of the existence of each controller object. Even if the controller object is changed to something else, it will be a more scalable design because only the GameControllerSettings need to be changed.
+
+![](https://user-images.githubusercontent.com/438767/88403517-a2d23700-ce07-11ea-9a9b-5d3c014f2676.png)
 
 ```c#
 public class GameControllerSetting : SingletonMonobehaviour<GameControllerSetting>
@@ -141,6 +149,17 @@ public class GameControllerSetting : SingletonMonobehaviour<GameControllerSettin
     public KeyboardController keyboardController;
     //--------------------------------------
 }
+```
+
+Below is the code of the player movement. The player can access the controllers via GameControllerSetting object.
+```c#
+Vector3 velocity = GameControllerSetting.Instance.joystick.InputVector * this.joystickMovementSpeed;
+
+Vector3 targetPosition = GameControllerSetting.Instance.horizonJoystick.InputVector;
+
+Vector3 touchPosition = GameControllerSetting.Instance.touchDragController.touchPosition;
+
+Vector3 input = Vector3.ClampMagnitude(GameControllerSetting.Instance.keyboardController.InputVector, 1.0f);
 ```
 
 ## Conclusion

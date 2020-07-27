@@ -8,7 +8,7 @@ Required knowledge
 - Basic C# grammar
 - Basic Unity usage
 - Basic understanding of GameObject in Unity engine
-- Basic understanding of UGUI system in Unity engine
+- Basic understanding of the UGUI system in Unity engine
 
 Development environment
 - Unity 2019.3.15f1 Personal

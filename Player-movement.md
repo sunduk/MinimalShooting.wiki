@@ -1,13 +1,13 @@
-Most of games have their own player character. You can move it by keyboard or mouse on PC game, touch system on mobile platform.
-Even if you plan to make for mobile platform only, you should implement the keyboard controller while developing.
+Most of the games have their player character. You can move it by keyboard or mouse on the PC game, touch system on the mobile platform.
+Even if you plan to make for the mobile platform only, you should implement the keyboard controller while developing.
 
-In this chapter you will learn.
+In this chapter, you will learn.
 - The Player GameObject structure.
 - How to move a player character using various input systems.
 
 ## The Player GameObject
-As you know, a GameObject is a single object that can be run in Unity engine. If you want to see something on the scene you should make a GameObject first. You can attach components to it. Then you will get your character to be shown on the screen.
-The GameObject is very important to the game programming in Unity. You can attach many other components to it. As you launch the game, Unity engine executes the each components of the GameObject. It's like a composition of classes to make various features.
+As you know, a GameObject is a single object that can be run in the Unity engine. If you want to see something on the scene you should make a GameObject first. You can attach components to it. Then you will get your character to be shown on the screen.
+The GameObject is very important to the game programming in Unity. You can attach many other components to it. As you launch the game, the Unity engine executes each component of the GameObject. It's like a composition of classes to make various features.
 
 Open the project and double click the **PlayScene** file in _MinimalShooting/Scenes_ folder.
 
@@ -19,7 +19,7 @@ This GameObject has many components. Transform, Rigidbody, Player, SimpleMovmene
 
 Open the SimpleMovmenet class by double click it. It's over a hundred lines of codes, it's not a small but don't worry I will explain it step by step.
 
-Let's look into an Update method. It works very simple, just call the Movement method.
+Let's look into an Update method. It works very simply, just call the Movement method.
 
 ```c#
 void Update()
@@ -28,7 +28,7 @@ void Update()
 }
 ```
 
-In the Movement method, we can see four types of controllers are supported. Each controller type have their own implementation. The last line we call CalmpBoundary method. It prevents the player go outside of the screen.
+In the Movement method, we can see four types of controllers are supported. Each controller type has its implementation. The last line we call CalmpBoundary method. It prevents the player goes outside of the screen.
 
 ```c#
 void Movement()
@@ -63,7 +63,7 @@ Now, let's hop into each movement features.
 ```c#
 void KeyboardMovement()
 {
-    // Make the speed same for each direction straight and diagonal.
+    // Make the speed the same for each direction straight and diagonal.
     Vector3 input = Vector3.ClampMagnitude(GameControllerSetting.Instance.keyboardController.InputVector, 1.0f);
     Vector3 velocity = input * this.keyboardMovementSpeed;
     transform.position += Time.deltaTime * velocity;
@@ -78,7 +78,7 @@ or
 Input.GetAsix(...)
 ```
 
-There are no functions that you expected. Where is it? What is GameControllerSetting? In the very very small project you can write the codes into a single class. But as the project bigger it gives you a hell of the structure. It gives you a lot of strange bugs also. The SimpleMovement class only implements about the movement of the player. The receive of the input from a device is not a role of it. I thought it would be better if the input functions were in another class. The GameController and UI system implement it, and the SimpleMovement class simply takes  the entered value.
+There are no functions that you expected. Where is it? What is GameControllerSetting? In a very very small project, you can write the codes into a single class. But as the project bigger it gives you a hell of the structure. It gives you a lot of strange bugs also. The SimpleMovement class only implements the movement of the player. The recipient of the input from a device is not a role of it. I thought it would be better if the input functions were in another class. The GameController and UI system implement it, and the SimpleMovement class simply takes the entered value.
 
 This is called Separation of Concerns. You can google it to get more information. It's a very big subject to deal with here. 
 
@@ -87,12 +87,12 @@ Look at the first line of code.
 Vector3 input = Vector3.ClampMagnitude(GameControllerSetting.Instance.keyboardController.InputVector, 1.0f);
 ```
 
-_GameControllerSetting.Instance.keyboardController.InputVector_ means that the input variable from the keyboard. If the user pressed WASD or arrow keys 
-the InputVector will convert the entered value to the Vector3. We need only two values of it, because we plan to make a top view style game. So, we use only x and z value. The y value is always zero, ignore it.
+_GameControllerSetting.Instance.keyboardController.InputVector_ means that the input variable from the keyboard. If the user pressed WASD or arrow keys, 
+the InputVector will convert the entered value to the Vector3. We need only two values of it because we plan to make a top view style game. So, we use only x and z values. The y value is always zero, ignore it.
 
-Someone asked me that why you use x and z value instead of x and y. I prefer to work in XZ plane. It is more suitable for 3d game engine. If you plan to change it to 3d view someday, this system will be much easier to work on.
+Someone asked me that why you use x and z value instead of x and y. I prefer to work in the XZ plane. It is more suitable for a 3d game engine. If you plan to change it to 3d view someday, this system will be much easier to work on.
 
-Vector3.ClampMagnitude(..., 1.0f) function ensures that the vector size does not exceed 1. In some top-view shooting games, diagonal movement is faster than straight line speeds.
+Vector3.ClampMagnitude(..., 1.0f) function ensures that the vector size does not exceed 1. In some top-view shooting games, diagonal movement is faster than straight-line speeds.
 
 If you pressed a right arrow key, the InputVector like this.
 
@@ -106,14 +106,14 @@ If you pressed a right and an up arrow key at the same time, then the InputVecto
 InputVector = (1, 0, 1)
 ```
 
-Because of the vector size of this is bigger than the above one, the result is faster than the straight line movement. That's why we have to clamp the size of the InputVector to 1. If you prefer different speed each case, use the InputVector as it is.
+Because of the vector size of this is bigger than the above one, the result is faster than the straight-line movement. That's why we have to clamp the size of the InputVector to 1. If you prefer different speeds in each case, use the InputVector as it is.
 
 ```c#
 Vector3 velocity = input * this.keyboardMovementSpeed;
 transform.position += Time.deltaTime * velocity;
 ```
 
-Next lines are easy. It calculates the velocity and apply it to the transform.
+The next lines are easy. It calculates the velocity and applies it to the transform.
 
 
 ## Virtual joystick movement
@@ -144,16 +144,16 @@ The joystick input processing is simple. If you move the joystick, the value wil
 
 ![](https://user-images.githubusercontent.com/438767/87873994-1daee280-ca01-11ea-85a2-7b4ff9cc23a1.gif)
 
-This should only work when there is movement of the joystick, so check the magnitude. Next code calculates the rotation where the player should look at. Finally we call Quaternion.Slerp to rotate in the direction we want. Slerp means Spherical Linear Interpolation. It's a very big subject to deal with here. I don't understand perfectly about it either, but I just have been using it to rotate something.
+This should only work when there is the movement of the joystick, so check the magnitude. The next code calculates the rotation where the player should look at. Finally, we call Quaternion.Slerp to rotate in the direction we want. Slerp means Spherical Linear Interpolation. It's a very big subject to deal with here. I don't understand perfectly about it either, but I just have been using it to rotate something.
 
-Interpolation means calculating the value of between A and B. It is used in game programming a lot, such as character movements, visual effects, moving cameras and so on. I only know the spherical means that using a spherical instead of a line to interpolate it. Sorry for my fool explanation.
+Interpolation means calculating the value of between A and B. It is used for game programming a lot, such as character movements, visual effects, moving cameras, and so on. I only know the spherical means that using a spherical instead of a line to interpolate it. Sorry for my fool explanation.
 
 
 ## TouchAndDrag movement
 
 ![](https://user-images.githubusercontent.com/438767/87874389-6b791a00-ca04-11ea-8741-6f354f5146cd.gif)
 
-TouchAndDrag system is very useful for mobile device.
+TouchAndDrag system is very useful for the mobile device.
 
 ```c#
 void TouchAndDragMovement()
@@ -183,18 +183,18 @@ void TouchAndDragMovement()
 
 The code looks a bit complicated, but the principle is simple. Remember the position when you start the touch and move the player when you drag.
 
-Find the distance between the touch position and the player from the PointerDown state. Then add the distance from the drag position in the PointerDrag state to calculate the new coordinate. It's not difficult if you just know how to add vectors. If you don't know how to add vectors, it's a very easy concept, so make sure to learn it through Google Search. It will be a very useful in game programming.
+Find the distance between the touch position and the player from the PointerDown state. Then add the distance from the drag position in the PointerDrag state to calculate the new coordinate. It's not difficult if you just know how to add vectors. If you don't know how to add vectors, it's a very easy concept, so make sure to learn it through Google Search. It will be very useful for game programming.
 
 _If you can read Korean text, it will be helpful to understand it if you see the lecture by mine below._
 
 _[The basic math for 3d game programming](https://lee-seokhyun.gitbook.io/workspace/client/easy-mathematics/3d)_
 
-Next statement implements movement limitation. If you want to move the player only horizontally, make onlyXMovement true. Then only the x-value is used, and the z-value uses the value currently owned by the player, so it will only move left and right. I'm not sure that whether this is a useful feature or not. I put it in because I think I might use it someday.
+The next statement implements movement limitations. If you want to move the player only horizontally, make onlyXMovement true. Then only the x-value is used, and the z-value uses the value currently owned by the player, so it will only move left and right. I'm not sure whether this is a useful feature or not. I put it in because I think I might use it someday.
 
 
 ## Horizontally joystick movement
 
-This movement type is almost same as TouchAndDrag movement type. One difference is that this type only moves left and right. As you saw above, this feature is also included in TouchAndDrag type. The TouchAndDrag moves based on the touched position, but this type is different to that it immediately moves to the touched position. Alternatively, you can move smoothly to there.
+This movement type is almost the same as the TouchAndDrag movement type. One difference is that this type only moves left and right. As you saw above, this feature is also included in the TouchAndDrag type. The TouchAndDrag moves based on the touched position, but this type is different from that it immediately moves to the touched position. Alternatively, you can move smoothly there.
 
 ![](https://user-images.githubusercontent.com/438767/87875524-ac752c80-ca0c-11ea-9ef9-2ab51c869646.gif)
 
@@ -237,7 +237,7 @@ void HorizontalJoystickMovement()
 
 If the allowTeleport sets true, the player moves immediately to the current touched position. It's very easy to understand because you just have to put the target position in place.
 
-Next code block shows how to move to touched position smoothly. Obtain a velocity vector to move to the touched position. Then move by the velocity. 
+The next code block shows how to move to the touched position smoothly. Obtain a velocity vector to move to the touched position. Then move by the velocity. 
 
 But what does this code mean?
 
@@ -274,11 +274,11 @@ This is the code to stop moving when you release your fingers from the screen. I
 transform.position = transform.position + Time.deltaTime * velocity;
 ```
 
-The final line! It's exactly same as other implementation.
+The final line! It's the same as other implementation.
 
 
 ## Clamp boundary
-This is the last codes of the Movement method.
+This is the last code of the Movement method.
 
 ```c#
 void ClampBoundary()
@@ -293,4 +293,4 @@ void ClampBoundary()
 If without this, the player will go outside of the screen.
 
 ## Conclusion
-In this chapter, we looked at the movement of the player. Next we'll learn how to make an input system using UGUI and how to link to the player.
+In this chapter, we looked at the movement of the player. Next, we'll learn how to make an input system using UGUI and how to link it to the player.

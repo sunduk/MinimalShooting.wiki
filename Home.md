@@ -12,7 +12,7 @@ Required knowledge
 
 Development environment
 - Unity 2019.3.15f1 Personal
-- Visual studio or any other code editor
+- Visual Studio or any other code editor
 
 # Table of contents
 - [Project overview](https://github.com/sunduk/MinimalShooting/wiki/Project-overview)

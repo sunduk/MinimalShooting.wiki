@@ -34,5 +34,4 @@ Normal bullets move one direction after they had fired. If it is a missile then 
 ## Activate weapons
 
 ## Conclusion
-The weapon systems are an essential part of most of the shooting games. This is the very basic implementation but can develop more powerful weapons based on this code. Next, we will learn about our enemies. Let's go.
-
+The weapon systems are an essential part of most of the shooting games. This is the very basic implementation but you might develop more powerful weapons based on this code. Next, we will learn about our enemies. Let's go.

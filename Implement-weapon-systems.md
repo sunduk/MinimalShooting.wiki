@@ -21,5 +21,16 @@ This weapon class defines the performance of it.
 
 You can make various weapons to modify the above properties through the inspector.
 
+//TDOO: weapons code.
+
 ### Bullets
 Normal bullets move one direction after they had fired. If it is a missile then it will follow the target automatically. We plan to implement these two types of movements.
+
+//TODO: normal type.
+
+//TODO: missile type.
+
+
+## Conclusion
+The weapon systems are an essential part of most of the shooting games. This is the very basic implementation but can develop more powerful weapons based on this code. Next, we will learn about our enemies. Let's go.
+

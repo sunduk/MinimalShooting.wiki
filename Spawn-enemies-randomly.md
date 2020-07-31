@@ -5,4 +5,4 @@ In this chapter, you will learn.
 ## Spawn the enemies at a random location
 ## Destroy enemies outside of the screen
 ## Conclusion
-Next, we will learn about collision detection. Let's go.
+Next, we will learn about the movement of an enemy. Let's go.

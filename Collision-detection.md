@@ -118,6 +118,65 @@ public class PlayerCollision : MonoBehaviour
 
 This code is almost the same as the code of the EnemyCollision.
 
+Below is the Player code.
+
+```c#
+public class Player : MonoBehaviour
+{
+    [Header("Prefab explosion")]
+    [SerializeField]
+    GameObject prefabExplosion;
+
+
+    public void DestroyNow()
+    {
+        // Instantiate the destroy effect.
+        GameObject.Instantiate(this.prefabExplosion, transform.position, Quaternion.identity);
+
+        // Deactivate.
+        gameObject.SetActive(false);
+
+        // Call the GameOver method.
+        PlayManager.Instance.GameOver();
+    }
+}
+```
+
+Let's continue to look at the _PlayManager_ code.
+
+```c#
+public class PlayManager : SingletonMonobehaviour<PlayManager>
+{
+    [SerializeField]
+    Camera gameCamera;
+
+
+    public void GameOver()
+    {
+        this.gameCamera.GetComponent<CameraShake>().enabled = true;
+        StartCoroutine(ReloadCurrentScene());
+    }
+
+
+    IEnumerator ReloadCurrentScene()
+    {
+        yield return new WaitForSeconds(3.0f);
+
+        SceneManager.LoadScene(0);
+    }
+}
+```
+
+When the _GameOver_ method has been called, it shakes the Camera for the special effect, finally reload the current scene to restart the game.
+
+You can see the _PlayManager_ object in the inspector.
+
+![image](https://user-images.githubusercontent.com/438767/89094058-39e85180-d3fb-11ea-95c1-883f09aabfee.png)
+
+There is the _MainCamera_ object also. The _CameraShake_ component is attached to it. It is disabled by default because it must only be executed when the game is over.
+
+![image](https://user-images.githubusercontent.com/438767/89094055-35bc3400-d3fb-11ea-9853-e1490500c4d7.png)
+
 
 ## Conclusion
 

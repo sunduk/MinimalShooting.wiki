@@ -179,4 +179,4 @@ There is the _MainCamera_ object also. The _CameraShake_ component is attached t
 
 
 ## Conclusion
-In this document, we had learned how to detect collisions with each game object. We had learned how to restart the game when the game is over. There are many ways to do it, I had selected reloading the _Scene_. It is a very easy way to reset all objects.
+In this document, we had learned how to detect collisions with each game object. We had learned how to restart the game when the game is over. There are many ways to do it, I had selected reloading the _Scene_. That way is very easy to reset all objects.

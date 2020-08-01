@@ -14,3 +14,5 @@
 
 [Collision detection](https://github.com/sunduk/MinimalShooting/wiki/Collision-detection)
 
+[Congratulation!](https://github.com/sunduk/MinimalShooting/wiki/Congratulation)
+

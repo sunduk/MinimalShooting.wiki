@@ -112,7 +112,7 @@ void CheckArea()
     }
 }
 ```
-The method removes the object if it is outside of a screen area.
+This method removes the object if it is outside of a screen area.
 
 ## Conclusion
 Next, we will learn about collision detection. Let's go.

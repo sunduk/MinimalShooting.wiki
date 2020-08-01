@@ -13,9 +13,9 @@ void Update()
     CheckArea();
 }
 ```
-The MoveByType method moves this enemy by its own movement type.
+The _MoveByType_ method moves this enemy by its own movement type.
 
-The CheckArea method removes this game object when the enemy is out of the screen area.
+The _CheckArea_ method removes this game object when the enemy is out of the screen area.
 
 
 ```c#

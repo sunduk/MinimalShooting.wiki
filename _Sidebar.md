@@ -14,4 +14,3 @@
 
 [Collision detection](https://github.com/sunduk/MinimalShooting/wiki/Collision-detection)
 
-[Restart the game](https://github.com/sunduk/MinimalShooting/wiki/Restart-a-game)

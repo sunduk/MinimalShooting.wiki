@@ -1,18 +1,18 @@
-[Home](https://github.com/sunduk/MinimalShooting/wiki)
+[1. Home](https://github.com/sunduk/MinimalShooting/wiki)
 
-[Project overview](https://github.com/sunduk/MinimalShooting/wiki/Project-overview)
+[2. Project overview](https://github.com/sunduk/MinimalShooting/wiki/Project-overview)
 
-[Player movement](https://github.com/sunduk/MinimalShooting/wiki/Player-movement)
+[3. Player movement](https://github.com/sunduk/MinimalShooting/wiki/Player-movement)
 
-[Input systems](https://github.com/sunduk/MinimalShooting/wiki/Input-systems)
+[4. Input systems](https://github.com/sunduk/MinimalShooting/wiki/Input-systems)
 
-[Weapon systems](https://github.com/sunduk/MinimalShooting/wiki/Implement-weapon-systems)
+[5. Weapon systems](https://github.com/sunduk/MinimalShooting/wiki/Implement-weapon-systems)
 
-[Spawn enemies randomly](https://github.com/sunduk/MinimalShooting/wiki/Spawn-enemies-randomly)
+[6. Spawn enemies randomly](https://github.com/sunduk/MinimalShooting/wiki/Spawn-enemies-randomly)
 
-[Enemy movement](https://github.com/sunduk/MinimalShooting/wiki/Enemy-movement)
+[7. Enemy movement](https://github.com/sunduk/MinimalShooting/wiki/Enemy-movement)
 
-[Collision detection](https://github.com/sunduk/MinimalShooting/wiki/Collision-detection)
+[8. Collision detection](https://github.com/sunduk/MinimalShooting/wiki/Collision-detection)
 
-[Congratulation!](https://github.com/sunduk/MinimalShooting/wiki/Congratulation)
+[9. Congratulation!](https://github.com/sunduk/MinimalShooting/wiki/Congratulation)
 

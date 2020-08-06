@@ -1,4 +1,4 @@
-(한글 문서는 아래로 내려보시면 됩니다. Korean documents are at the bottom of the page.)
+(_한글 문서는 아래로 내려보시면 됩니다. Korean documents are at the bottom of the page._)
 
 Welcome to the MinimalShooting wiki!
 

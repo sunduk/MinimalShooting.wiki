@@ -16,3 +16,7 @@
 
 [8. Congratulation!](https://github.com/sunduk/MinimalShooting/wiki/Congratulation)
 
+------------------
+
+[1. 프로젝트 개요](https://github.com/sunduk/MinimalShooting/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B0%9C%EC%9A%94)
+

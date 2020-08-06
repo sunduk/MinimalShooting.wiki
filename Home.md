@@ -23,3 +23,33 @@ Development environment
 - [6. Enemy movement](https://github.com/sunduk/MinimalShooting/wiki/Enemy-movement)
 - [7. Collision detection](https://github.com/sunduk/MinimalShooting/wiki/Collision-detection)
 - [8. Congratulation!](https://github.com/sunduk/MinimalShooting/wiki/Congratulation)
+
+----
+
+_미니멀 슈팅_ 위키 페이지에 오신것을 환영합니다!
+
+이 문서에는 프로젝트에 대한 상세한 설명이 담겨 있습니다.
+
+C#의 기본 문법은 배웠지만 게임을 만드는데 어려움을 느끼신다면 이 프로젝트가 좋은 출발점이 될 수 있을 것입니다.
+
+또한 숙련된 프로그래머일지라도 유니티를 접한지 얼마 안되었다면 이 프로젝트를 발판삼아 유니티에 익숙해지는 계기가 될 수 있길 바랍니다.
+
+필요한 사전 지식
+- 기본적인 C#문법에 대한 이해
+- 기본적인 유니티 사용법
+- 유니티에서 사용되는 게임 오브젝트에 대한 이해
+- 유니티의 UGUI시스템에 대한 기본적인 이해
+
+개발 환경
+- Unity 2019.3.15f1 Personal
+- Visual Studio 또는 다른 코드 에디터
+
+# 목차
+- [1. 프로젝트 개요](https://github.com/sunduk/MinimalShooting/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B0%9C%EC%9A%94)
+- [2. Player movement](https://github.com/sunduk/MinimalShooting/wiki/Player-movement)
+- [3. Input systems](https://github.com/sunduk/MinimalShooting/wiki/Input-systems)
+- [4. Implement weapon systems](https://github.com/sunduk/MinimalShooting/wiki/Implement-weapon-systems)
+- [5. Spawn enemies randomly](https://github.com/sunduk/MinimalShooting/wiki/Spawn-enemies-randomly)
+- [6. Enemy movement](https://github.com/sunduk/MinimalShooting/wiki/Enemy-movement)
+- [7. Collision detection](https://github.com/sunduk/MinimalShooting/wiki/Collision-detection)
+- [8. Congratulation!](https://github.com/sunduk/MinimalShooting/wiki/Congratulation)

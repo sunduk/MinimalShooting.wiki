@@ -1,3 +1,5 @@
+(한글 문서는 아래로 내려보시면 됩니다. Korean documents are at the bottom of the page.)
+
 Welcome to the MinimalShooting wiki!
 
 This document has some detailed information about the MinimalShooting source code.

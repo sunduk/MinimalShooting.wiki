@@ -20,7 +20,7 @@
 
 [1. 프로젝트 개요](https://github.com/sunduk/MinimalShooting/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B0%9C%EC%9A%94)
 
-[2. 플레이어 이동](https://github.com/sunduk/MinimalShooting/wiki/%ED%94%8C%EB%A0%88%EC%9D%B4%EC%96%B4-%EC%9D%B4%EB%8F%99)
+[2. 플레이어 이동](https://github.com/sunduk/MinimalShooting/wiki/2.-%ED%94%8C%EB%A0%88%EC%9D%B4%EC%96%B4-%EC%9D%B4%EB%8F%99)
 
 [3. 입력시스템](https://github.com/sunduk/MinimalShooting/wiki/3.-%EC%9E%85%EB%A0%A5-%EC%8B%9C%EC%8A%A4%ED%85%9C)
 

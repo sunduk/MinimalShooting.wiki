@@ -25,3 +25,5 @@
 [3. 입력 시스템](https://github.com/sunduk/MinimalShooting/wiki/3.-%EC%9E%85%EB%A0%A5-%EC%8B%9C%EC%8A%A4%ED%85%9C)
 
 [4. 무기 시스템](https://github.com/sunduk/MinimalShooting/wiki/4.-%EB%AC%B4%EA%B8%B0-%EC%8B%9C%EC%8A%A4%ED%85%9C)
+
+[5. 랜덤하게 적군 생성하기](https://github.com/sunduk/MinimalShooting/wiki/5.-%EB%9E%9C%EB%8D%A4%ED%95%98%EA%B2%8C-%EC%A0%81%EA%B5%B0-%EC%83%9D%EC%84%B1%ED%95%98%EA%B8%B0)

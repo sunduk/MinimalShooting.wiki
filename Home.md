@@ -53,5 +53,5 @@ C#의 기본 문법은 배웠지만 게임을 만드는데 어려움을 느끼�
 - [4. 무기 시스템](https://github.com/sunduk/MinimalShooting/wiki/4.-%EB%AC%B4%EA%B8%B0-%EC%8B%9C%EC%8A%A4%ED%85%9C)
 - [5. 랜덤하게 적군 생성하기](https://github.com/sunduk/MinimalShooting/wiki/5.-%EB%9E%9C%EB%8D%A4%ED%95%98%EA%B2%8C-%EC%A0%81%EA%B5%B0-%EC%83%9D%EC%84%B1%ED%95%98%EA%B8%B0)
 - [6. 적군의 이동](https://github.com/sunduk/MinimalShooting/wiki/6.-%EC%A0%81%EA%B5%B0-%EC%9D%B4%EB%8F%99%ED%95%98%EA%B8%B0)
-- [7. Collision detection](https://github.com/sunduk/MinimalShooting/wiki/Collision-detection)
+- [7. 충돌 처리](https://github.com/sunduk/MinimalShooting/wiki/7.-%EC%B6%A9%EB%8F%8C-%EC%B2%98%EB%A6%AC)
 - [8. Congratulation!](https://github.com/sunduk/MinimalShooting/wiki/Congratulation)

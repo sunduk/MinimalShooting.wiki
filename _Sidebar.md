@@ -22,5 +22,6 @@
 
 [2. 플레이어 이동](https://github.com/sunduk/MinimalShooting/wiki/2.-%ED%94%8C%EB%A0%88%EC%9D%B4%EC%96%B4-%EC%9D%B4%EB%8F%99)
 
-[3. 입력시스템](https://github.com/sunduk/MinimalShooting/wiki/3.-%EC%9E%85%EB%A0%A5-%EC%8B%9C%EC%8A%A4%ED%85%9C)
+[3. 입력 시스템](https://github.com/sunduk/MinimalShooting/wiki/3.-%EC%9E%85%EB%A0%A5-%EC%8B%9C%EC%8A%A4%ED%85%9C)
 
+[4. 무기 시스템](https://github.com/sunduk/MinimalShooting/wiki/4.-%EB%AC%B4%EA%B8%B0-%EC%8B%9C%EC%8A%A4%ED%85%9C)
